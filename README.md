@@ -1,4 +1,4 @@
-# 🛒 Costeador para Tienda de Abarrotes
+#  Costeador para Tienda de Abarrotes
 
 Aplicación web para calcular el **costo por pieza** y el **precio de venta** de los productos de una tienda de abarrotes, y para **comparar proveedores** y quedarse con el más barato.
 
@@ -6,7 +6,7 @@ Proyecto de la materia **Desarrollo Web Avanzado** (Node.js + React con Vite).
 
 ---
 
-## 📌 ¿Qué problema resuelve?
+##  ¿Qué problema resuelve?
 
 En una tienda de abarrotes los productos se compran en presentaciones distintas (caja, colchón de papel de baño, bulto, paquete, a granel...) pero se venden por pieza. Calcular a mano cuánto cuesta cada pieza y cuánto cobrar para ganar lo que uno quiere es tardado y propenso a errores.
 
@@ -14,7 +14,7 @@ Este costeador lo hace automáticamente y guarda el historial de proveedores par
 
 ---
 
-## ✨ Funcionalidades
+##  Funcionalidades
 
 - **Agregar productos** con nombre, tipo de presentación, cantidad de piezas, costo, porcentaje de ganancia y proveedor.
 - **Cálculo automático** del costo por pieza, el precio de venta y la ganancia por pieza.
@@ -29,7 +29,7 @@ Este costeador lo hace automáticamente y guarda el historial de proveedores par
 
 ---
 
-## 🧮 Cómo se calcula
+##  Cómo se calcula
 
 ```
 costo por pieza  = costo de compra ÷ piezas
@@ -47,7 +47,7 @@ ganancia por pieza = precio de venta − costo por pieza
 
 ---
 
-## 📦 Tipos de presentación
+##  Tipos de presentación
 
 | Tipo | Significado de "cantidad" |
 |---|---|
@@ -64,7 +64,7 @@ ganancia por pieza = precio de venta − costo por pieza
 
 ---
 
-## 🛠️ Tecnologías
+##  Tecnologías
 
 | Parte | Tecnología |
 |---|---|
@@ -76,7 +76,7 @@ ganancia por pieza = precio de venta − costo por pieza
 
 ---
 
-## 🎓 Temas de clase aplicados
+##  Temas de clase aplicados
 
 | Tema | Dónde se usa |
 |---|---|
@@ -87,33 +87,7 @@ ganancia por pieza = precio de venta − costo por pieza
 
 ---
 
-## 📁 Estructura del proyecto
-
-```
-Costeador/
-├── server/
-│   ├── index.js            # Servidor HTTP (rutas y manejo de errores)
-│   └── productos.json      # Datos guardados
-├── src/
-│   ├── components/
-│   │   ├── AgregarProducto.jsx
-│   │   ├── TablaProductos.jsx
-│   │   └── Buscador.jsx
-│   ├── utils/
-│   │   └── calculos.js     # Fórmulas de costeo
-│   ├── api.js              # Funciones para comunicarse con el servidor
-│   ├── App.jsx             # Pestañas y estado principal
-│   ├── main.jsx
-│   └── index.css
-├── index.html
-├── vite.config.js          # Incluye el proxy hacia /api
-├── package.json
-└── README.md
-```
-
----
-
-## 🔌 API del servidor
+##  API del servidor
 
 Base: `http://localhost:3000/api`
 
@@ -150,37 +124,7 @@ Base: `http://localhost:3000/api`
 
 ---
 
-## 🚀 Instalación y uso
-
-**Requisitos:** Node.js 18 o superior.
-
-```bash
-# 1. Clonar el repositorio
-git clone <URL-DEL-REPOSITORIO>
-cd Costeador
-
-# 2. Instalar dependencias
-npm install
-
-# 3. Iniciar el proyecto (frontend + servidor)
-npm run dev
-```
-
-Después abre en el navegador: **http://localhost:5173**
-
-El frontend corre en el puerto `5173` (Vite) y el servidor en el `3000`. Vite redirige automáticamente las peticiones que empiezan con `/api` hacia el servidor.
-
----
-
-## 🗺️ Cómo usar la aplicación
-
-1. **Pestaña Agregar:** llena el formulario y guarda el producto.
-2. **Pestaña Tabla:** consulta todos los productos con sus precios calculados y descarga el PDF si lo necesitas.
-3. **Pestaña Buscador:** escribe el nombre de un producto para ver sus proveedores, modificarlo o crearlo si no existe.
-
----
-
-## 💡 Posibles mejoras futuras
+##  Posibles mejoras futuras
 
 - Redondeo del precio de venta a $0.50 o $1.00.
 - Historial de cambios de precio por proveedor.
@@ -189,6 +133,6 @@ El frontend corre en el puerto `5173` (Vite) y el servidor en el `3000`. Vite re
 
 ---
 
-## 👤 Autor
+##  Autor
 
 **Diego** — Desarrollo Web Avanzado
