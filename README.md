@@ -193,6 +193,12 @@ El frontend corre en el puerto `5173` (Vite) y el servidor en el `3000`. Vite re
 
 ---
 
+##  Imagenes de prueba
+<img width="1346" height="876" alt="image" src="https://github.com/user-attachments/assets/c52f1d1f-eefa-4524-bee3-b780c3b6ce39" />
+<img width="1336" height="852" alt="image" src="https://github.com/user-attachments/assets/cf631b7f-2aa6-4491-8976-af8a38a7c70e" />
+<img width="1382" height="857" alt="image" src="https://github.com/user-attachments/assets/19004954-ff5a-4a22-8c67-944d77ae4d3a" />
+
+
 ##  Autor
 
 **Diego** — Desarrollo Web Avanzado
