@@ -16,8 +16,8 @@ Este costeador lo hace automáticamente y guarda el historial de proveedores par
 
 ##  Funcionalidades
 
-- **Agregar productos** con nombre, tipo de presentación, cantidad de piezas, costo, porcentaje de ganancia y proveedor.
-- **Cálculo automático** del costo por pieza, el precio de venta y la ganancia por pieza.
+- **Agregar productos** con nombre, tipo de presentación, cantidad de piezas, costo, recargo sobre el costo y proveedor.
+- **Cálculo automático** del costo por pieza, el precio de venta, la ganancia por pieza y el **margen de utilidad**.
 - **Tabla de productos** visible en pantalla, con descarga en **PDF**.
 - **Buscador**:
   - Si el producto existe, lo muestra (con todos sus proveedores) y permite modificarlo.
@@ -33,17 +33,21 @@ Este costeador lo hace automáticamente y guarda el historial de proveedores par
 
 ```
 costo por pieza  = costo de compra ÷ piezas
-precio de venta  = costo por pieza × (1 + margen / 100)
+precio de venta    = costo por pieza × (1 + recargo / 100)
 ganancia por pieza = precio de venta − costo por pieza
+margen de utilidad = ganancia por pieza ÷ precio de venta × 100
 ```
 
-**Ejemplo:** una caja de 12 piezas a $240 con 30 % de ganancia.
+> **Recargo vs. margen de utilidad:** el *recargo* es el porcentaje que se le suma al **costo** (lo que el usuario escribe). El *margen de utilidad* es la parte del **precio de venta** que es ganancia. Con el mismo precio, el margen siempre sale menor que el recargo.
+
+**Ejemplo:** una caja de 12 piezas a $240 con 30 % de recargo.
 
 | Concepto | Resultado |
 |---|---|
 | Costo por pieza | $20.00 |
 | Precio de venta | $26.00 |
 | Ganancia por pieza | $6.00 |
+| Margen de utilidad | 23.08 % |
 
 ---
 
@@ -87,6 +91,32 @@ ganancia por pieza = precio de venta − costo por pieza
 
 ---
 
+##  Estructura del proyecto
+
+```
+Costeador/
+├── server/
+│   ├── index.js            # Servidor HTTP (rutas y manejo de errores)
+│   └── productos.json      # Datos guardados
+├── src/
+│   ├── components/
+│   │   ├── AgregarProducto.jsx
+│   │   ├── TablaProductos.jsx
+│   │   └── Buscador.jsx
+│   ├── utils/
+│   │   └── calculos.js     # Fórmulas de costeo
+│   ├── api.js              # Funciones para comunicarse con el servidor
+│   ├── App.jsx             # Pestañas y estado principal
+│   ├── main.jsx
+│   └── index.css
+├── index.html
+├── vite.config.js          # Incluye el proxy hacia /api
+├── package.json
+└── README.md
+```
+
+---
+
 ##  API del servidor
 
 Base: `http://localhost:3000/api`
@@ -108,7 +138,7 @@ Base: `http://localhost:3000/api`
   "tipo": "caja",
   "piezas": 12,
   "costo": 240,
-  "margen": 30,
+  "recargo": 30,
   "proveedor": "Bodega Central"
 }
 ```
@@ -121,6 +151,36 @@ Base: `http://localhost:3000/api`
 | 400 | Datos inválidos o incompletos |
 | 404 | Producto o ruta no encontrada |
 | 500 | Error interno del servidor |
+
+---
+
+##  Instalación y uso
+
+**Requisitos:** Node.js 18 o superior.
+
+```bash
+# 1. Clonar el repositorio
+git clone <URL-DEL-REPOSITORIO>
+cd Costeador
+
+# 2. Instalar dependencias
+npm install
+
+# 3. Iniciar el proyecto (frontend + servidor)
+npm run dev
+```
+
+Después abre en el navegador: **http://localhost:5173**
+
+El frontend corre en el puerto `5173` (Vite) y el servidor en el `3000`. Vite redirige automáticamente las peticiones que empiezan con `/api` hacia el servidor.
+
+---
+
+##  Cómo usar la aplicación
+
+1. **Pestaña Agregar:** llena el formulario y guarda el producto.
+2. **Pestaña Tabla:** consulta todos los productos con sus precios calculados y descarga el PDF si lo necesitas.
+3. **Pestaña Buscador:** escribe el nombre de un producto para ver sus proveedores, modificarlo o crearlo si no existe.
 
 ---
 
