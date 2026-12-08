@@ -1,0 +1,27 @@
+// =====================================================================
+// src/utils/tipos.js
+// Catálogo de tipos de presentación.
+//   valor    -> lo que se guarda (debe coincidir con el servidor)
+//   etiqueta -> lo que ve el usuario en la lista
+//   cantidad -> el texto del campo "cuántas piezas" según el tipo
+//   fija     -> si el tipo siempre trae las mismas piezas (docena = 12)
+// =====================================================================
+
+export const TIPOS = [
+  { valor: 'a granel', etiqueta: 'A granel', cantidad: 'Kilos comprados' },
+  { valor: 'pieza', etiqueta: 'Pieza(s) suelta(s)', cantidad: 'Piezas compradas' },
+  { valor: 'caja', etiqueta: 'Caja', cantidad: 'Piezas por caja' },
+  { valor: 'colchon', etiqueta: 'Colchón (papel de baño)', cantidad: 'Rollos por colchón' },
+  { valor: 'paquete', etiqueta: 'Paquete', cantidad: 'Piezas por paquete' },
+  { valor: 'bulto', etiqueta: 'Bulto / costal', cantidad: 'Piezas o kilos por bulto' },
+  { valor: 'charola', etiqueta: 'Charola', cantidad: 'Piezas por charola' },
+  { valor: 'docena', etiqueta: 'Docena', cantidad: 'Piezas por docena', fija: 12 },
+  { valor: 'bolsa', etiqueta: 'Bolsa', cantidad: 'Piezas por bolsa' },
+  { valor: 'six-pack', etiqueta: 'Six-pack', cantidad: 'Piezas por six-pack', fija: 6 },
+]
+
+// Busca la información de un tipo a partir de su valor.
+export const buscarTipo = (valor) => TIPOS.find((tipo) => tipo.valor === valor)
+
+// A granel se mide en kilos; todo lo demás en piezas.
+export const unidadDe = (valor) => (valor === 'a granel' ? 'kg' : 'pza')
